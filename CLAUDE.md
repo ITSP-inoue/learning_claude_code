@@ -19,18 +19,41 @@
 
 実装前に仕様を作成すること。ただし、ユーザーが仕様作成を不要と明示した場合はこの限りではない。
 
-### Spec Directory
+参考: https://zenn.dev/third_tech/articles/ai-spec-driven-development
 
-仕様書は以下の構成で管理する。
+### ドキュメント構成
+
+仕様書・作業ドキュメントは以下の構成で管理する。
+
+#### 永続化ドキュメント（プロジェクト全体で維持する仕様）
 
 ```text
-.claude/spec/
-└── <feature-name>/
-    ├── Requirements.md
-    ├── Design.md
-    └── Tasks.md
+docs/steering/
+├── 01_product_requirements.md
+├── 02_functional_design.md
+├── 03_architecture_specifications.md
+├── 04_repository_structure.md
+├── 05_development_guidelines.md
+└── 06_ubiquitous_language.md
 ```
 
-- `Requirements.md`: EARS記法で受け入れ条件を書く
-- `Design.md`: 図を作成する場合はMermaidを使用し、適切に表を使用する。各言葉が違う意味で使われないようにし、要件との整合性を保ったあいまいさのない設計を書く
-- `Tasks.md`: チェックボックス形式で最小タスクに分割して書く
+#### 開発作業用ドキュメント（機能・要件単位）
+
+```text
+docs/working/{YYYYMMDD}_{要件名}/
+├── requirements.md
+├── design.md
+├── tasklist.md
+├── task_{タスクID}.md
+└── testing.md
+```
+
+- `requirements.md`: EARS記法で受け入れ条件を書く。機能の目的・スコープ・非対象（Out of Scope）も明記する
+- `design.md`: 図を作成する場合はMermaidを使用し、適切に表を使用する。各言葉が違う意味で使われないようにし、要件との整合性を保ったあいまいさのない設計を書く
+- `tasklist.md`: チェックボックス形式（`- [ ]`）で最小タスクに分割して書く
+- `task_{タスクID}.md`: 個別タスクの詳細な作業メモ（必要な場合のみ作成）
+- `testing.md`: テスト観点・テスト結果を記録する
+
+#### アーカイブ
+
+完了した開発作業用ドキュメント（`docs/working/{YYYYMMDD}_{要件名}/`）は `docs/archive/` に移動する。

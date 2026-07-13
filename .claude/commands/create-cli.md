@@ -5,7 +5,7 @@ description: Node.js製CLIを新規作成する際の標準手順を実行する
 Node.js（TypeScript）で新しいCLIツールを作成してください。以下の標準手順に従ってください。
 
 1. **仕様確認**
-   - `CLAUDE.md` の Development Process に従い、`.claude/spec/<feature-name>/` に Requirements.md / Design.md / Tasks.md が無ければ作成する
+   - `CLAUDE.md` の Development Process に従い、`docs/working/{YYYYMMDD}_{要件名}/` に requirements.md / design.md / tasklist.md が無ければ作成する
    - CLIの目的、コマンド体系（サブコマンド・オプション・引数）、入出力仕様を明確にする
 
 2. **プロジェクト構成**
@@ -29,4 +29,4 @@ Node.js（TypeScript）で新しいCLIツールを作成してください。以
 6. **ドキュメント**
    - 使い方（インストール方法、コマンド例、オプション一覧）を `README.md` に記載する
 
-各手順の完了後、`.claude/spec/<feature-name>/Tasks.md` のチェックボックスを更新してください。
+各手順の完了後、`docs/working/{YYYYMMDD}_{要件名}/tasklist.md` のチェックボックスを更新してください。
