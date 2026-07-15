@@ -15,6 +15,44 @@ docs/
 
 参考: [AI駆動開発におけるディレクトリ構成の一例](https://zenn.dev/third_tech/articles/ai-spec-driven-development)
 
+## minutes-summarizer（議事録要約CLI）
+
+カレントディレクトリの `meeting.md` をOpenAI GPT-4o miniで要約し、`summary.md` として出力するCLIツールです。仕様は [docs/working/20260715_minutes-summarizer/](./docs/working/20260715_minutes-summarizer/) を参照してください。
+
+### セットアップ
+
+1. `.env.example` を `.env` にコピーし、`OPENAI_API_KEY` を設定する
+2. 依存パッケージをインストールする
+
+   ```bash
+   npm install
+   ```
+
+### 実行方法
+
+要約したい議事録を、カレントディレクトリに `meeting.md` という名前で置いた上で実行する。
+
+```bash
+# ビルドして実行する場合
+npm run build
+node dist/cli.js
+
+# ビルドせずに実行する場合
+npm run dev
+```
+
+実行に成功すると、同じディレクトリに `summary.md` が生成される。
+
+### 開発コマンド
+
+| コマンド | 概要 |
+| --- | --- |
+| `npm run build` | TypeScriptをビルドする（`dist/` に出力） |
+| `npm run dev` | `tsx` でビルドせずに実行する |
+| `npm test` | vitestでユニットテスト・結合テストを実行する |
+| `npm run lint` | ESLintでコードを検査する |
+| `npm run format` | Prettierでコードを整形する |
+
 ## Claude Code 設定
 
 ### スラッシュコマンド（`.claude/commands/`）
