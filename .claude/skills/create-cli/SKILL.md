@@ -1,4 +1,5 @@
 ---
+name: create-cli
 description: Node.js製CLIを新規作成する際の標準手順を実行する
 ---
 

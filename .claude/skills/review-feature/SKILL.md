@@ -1,4 +1,5 @@
 ---
+name: review-feature
 description: 実装済みの機能に対してレビューを依頼する
 ---
 
